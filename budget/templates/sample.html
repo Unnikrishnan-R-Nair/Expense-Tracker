@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+{% load tz %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Detail</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+</head>
+
+<!-- 
+<style>
+
+    p {
+        font-size: 18px;
+    }
+
+    div a {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        vertical-align: middle;
+    
+        font-size: 16px;
+    }
+
+
+</style>
+ -->
+
+
+<body style="background-color: rgba(112, 112, 245, 0.323);">
+    
+    
+
+
+    <script>
+        let time_zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+        console.log(time_zone)
+        
+        //document.querySelector('.created-date').innerHTML='<span>Created date : ' + '{{ data.created_date|timezone:"`${time_zone}`" }}' + '</span>'
+    
+    </script>
+</body>
+</html>
+
+
+{{data.created_date|timezone:"Asia/Kolkata"}}
+
+
+
+{% comment %} edit page {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Transaction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+</head>
+{% comment %} <style>
+
+    select {
+        text-transform: capitalize;
+    }
+    select option:nth-child(4) {
+        text-transform: uppercase;
+    }
+
+</style> {% endcomment %}
+<style>
+    div a {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        vertical-align: middle;
+    
+        font-size: 16px;
+    }
+</style>
+<body style="background-color: rgba(112, 112, 245, 0.323);">
+
+   
+
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</html>

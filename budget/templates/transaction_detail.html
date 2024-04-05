@@ -1,0 +1,44 @@
+
+{% extends 'base.html' %}
+
+{% load tz %}
+
+{% block main_block %} 
+
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-2 col-md-3"></div>
+        <div class="col-12 col-sm-8 col-md-6">
+            <div class="rounded-3 shadow mt-5 p-4 border border-3 bg-body-tertiary">
+                <div class="text-end"> <a href="{% url 'transaction-list' %}" class="btn btn-secondary btn-sm rounded-5 mb-2 shadow">X</a></div>
+                <h1 class="text-center mb-4 text-primary">Transaction detail</h1>
+                <div class="bg-body-tertiary py-1 px-2 rounded border">
+                    <p class="border-bottom ">User : {{request.user}}</p>
+                    <p class="border-bottom ">Title : {{data.title}}</p>
+                    <p class="border-bottom ">Type : {{data.type}} </p>
+                    <p class="border-bottom ">Category : {{data.category}} </p>
+                    <p class="border-bottom ">Amount :  Rs. {{data.amount}} </p>
+                    <p class="created-date border-bottom ">Created date : {{data.created_date|date:"D d M Y"}} </p>  
+                </div>
+            </div>
+
+        </div>
+        <div class="col-sm-2 col-md-3"></div>
+        
+    </div>
+</div>
+
+{% comment %} 
+<script>
+    let time_zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    console.log(time_zone)
+    
+    //console.log({{data.created_date}})
+    //document.querySelector('.created-date').innerHTML='Created date : ' + {{ data.created_date|timezone:`${time_zone}` }}
+
+</script>
+ {% endcomment %}
+
+{% endblock %}

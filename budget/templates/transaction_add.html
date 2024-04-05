@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Transaction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+</head>
+
+<!-- <style>
+
+    select {
+        text-transform: capitalize;
+    }
+    select option:nth-child(4) {
+        text-transform: uppercase;
+    }
+
+</style> -->
+
+<style>
+    div a {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        vertical-align: middle;
+    
+        font-size: 16px;
+    }
+</style>
+
+<body style="background-color: rgba(112, 112, 245, 0.323);">
+    
+    <div class="container">
+
+        {% if messages %}
+        
+        {% for m in messages %}
+
+        <div class="d-flex justify-content-center ">
+            <div class="alert alert-success alert-dismissible fade show text-center mt-2 w-50" role="alert">
+                <strong> {{m}} </strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+        </div> 
+            
+        {% endfor %}
+    
+    {% endif %}
+
+        <div class="row">
+            <div class="col-md-2 col-lg-3"></div>
+            <div class="col-md-8 col-lg-6 ">
+                <div class="p-4 shadow border border-3 mt-5 rounded bg-body-tertiary"> 
+                    <div class="text-end"> <a href="{% url 'transaction-list' %}" class="btn btn-secondary btn-sm rounded-5 shadow">X</a></div>
+                    <h1 class="text-center mb-3 text-primary">Add Transaction</h1>
+                    <form action="" method="post" enctype="multipart/form-data">
+
+                        {%csrf_token%}
+
+                        {{form.as_p}}
+
+                        <button type="submit" class="btn btn-primary px-4">Add</button>
+
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-2 col-lg-3"></div>
+        </div>
+    </div>
+
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</html>

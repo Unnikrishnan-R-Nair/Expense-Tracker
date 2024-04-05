@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction List</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+</head>
+
+
+<!-- 
+<style>
+    a {
+        text-decoration: none;
+    }
+
+    div {
+        text-transform: capitalize;
+    }
+
+    div:has(canvas) {
+        max-width: 600px;
+        
+    }
+
+</style>
+ -->
+
+<body class="" style="background-color: rgba(112, 112, 245, 0.323);">
+
+    
+    <div class="container mb-3">
+
+        {% if messages %}
+        
+            {% for m in messages %}
+
+            <div class="d-flex justify-content-center ">
+                <div class="alert alert-success alert-dismissible fade show text-center mt-2 w-50" role="alert">
+                    <strong> {{m}} </strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+            </div> 
+                
+            {% endfor %}
+        
+        {% endif %}
+
+        <h2 class="text-center text-primary mb-2 py-2">All Transactions</h2>
+        <div class="text-center mt-2"><a href="{% url 'transaction-add' %}" class="btn btn-dark mb-2 rounded-pill px-3 py-1 shadow"> + Transaction </a></div>
+        
+        <h3 class="fs-3 text-success mb-3 px-3">Welcome, <i>{{request.user}}</i></h3>
+        <a href="{% url 'signout' %}" class="btn btn-primary btn-sm ms-3 fw-medium mb-3 rounded-pill py-1 px-4 shadow">Logout</a>
+        
+        
+        <div class="d-flex justify-content-center gap-3">
+            {% for item in type_total %}
+
+                {% if item.type == 'expenses' %}
+                <div class="border border-3 rounded-3 p-3 shadow mb-3 alert alert-danger">
+                    <h4 class="">Total {{item.type}} ({{item.type_count}}) : Rs. {{item.type_sum}}</h4>
+                </div>
+                {% else %}
+                <div class="border border-3 rounded-3 p-3 shadow mb-3 alert alert-success">
+                    <h4 class="">Total {{item.type}} ({{item.type_count}}) : Rs. {{item.type_sum}}</h4>
+                </div>
+                {% endif %}
+                
+            {% endfor %}
+        </div>
+
+        
+        <!-- <div class="row">
+
+            <div class="col-0 col-sm-0 col-md-3"></div>
+            <div class="col-0 col-sm-12 col-md-6">
+                <ul class="list-group mb-3 shadow border border-2" >
+                    <li class="px-3 list-group-item bg-secondary text-white">
+                        <h6>Category (Count) : Total(Rs.)</h6>
+                    </li>
+                    {% for item in category_total %}
+                    <li class="px-3 list-group-item">
+                        <h6>{{item.category}} ( {{item.cat_count}} ) : Rs. {{item.cat_sum}}</h6>
+        
+                    </li>
+                    
+                    {% endfor %}
+                    
+                </ul>
+
+            </div>
+            <div class="col-0 col-sm-0 col-md-3"></div>
+            
+        </div> -->
+
+        
+        <!-- chart js container -->
+        <div class="container mb-3">
+            <canvas id="categorychart" class="mx-auto">
+
+            </canvas>
+        </div>
+
+
+        {% for t in data %}
+        <div class="row mb-2">
+            <div class="col-sm-2"></div>
+            <div class="col-12 col-sm-8 border border-3 rounded-pill py-2 px-3 bg-body-tertiary shadow-sm ">
+                <div class="d-flex justify-content-between p-2 bg-body-secondary rounded-5 mt-2">
+                    <div class="fw-medium mx-2 text-primary-emphasis">Title : {{t.title}}</div>
+                    <div class="fw-medium mx-2 text-primary-emphasis">Category : {{t.category}}</div>
+                    <div class="fw-medium mx-2 text-primary-emphasis">Amount : Rs. {{t.amount}}</div>
+                </div>
+                <div class="mt-2 text-center">
+                    <a href="{% url 'transaction-edit' t.id %}" class="text-warning mx-3 "><i class="fa-solid fa-pen"></i> Edit</a>
+                    <a href="{% url 'transaction-detail' t.id %}" class="text-success mx-3 "><i class="fa-solid fa-eye"></i> View</a>
+                    <a href="{% url 'transaction-delete' t.id %}" class="text-danger mx-3 "><i class="fa-solid fa-trash "></i> Delete</a>
+
+                </div>
+            </div>
+            <div class="col-sm-2"></div>
+        </div>
+        {%endfor%}
+    </div>
+
+</body>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var ctx = document.getElementById('categorychart').getContext('2d');
+    var categoryChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: [{% for category in category_total %}"{{ category.category }}",{% endfor %}],
+            datasets: [{
+                label: 'Category Totals',
+                data: [{% for category in category_total %}{{ category.cat_sum }},{% endfor %}],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(255, 206, 86, 0.2)',
+                    'rgba(75, 192, 192, 0.2)',
+                    'rgba(153, 102, 255, 0.2)',
+                    'rgba(255, 159, 64, 0.2)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            animation: {
+                duration: 2000,
+                easing: 'easeInOutQuart'
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</html>
